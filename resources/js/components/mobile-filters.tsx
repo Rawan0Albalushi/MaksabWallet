@@ -3,7 +3,13 @@ import { useState, type ReactNode } from 'react';
 import { useI18n } from '@/hooks/use-i18n';
 import { cn } from '@/lib/utils';
 
-export function MobileFilters({ activeCount, children }: { activeCount: number; children: ReactNode }) {
+export function MobileFilters({
+    activeCount,
+    children,
+}: {
+    activeCount: number;
+    children: ReactNode;
+}) {
     const { t } = useI18n();
     const [open, setOpen] = useState(activeCount > 0);
 
@@ -17,14 +23,21 @@ export function MobileFilters({ activeCount, children }: { activeCount: number; 
             >
                 <span>{t('common.filters')}</span>
                 <span className="flex items-center gap-2 text-muted-foreground">
-                    {activeCount > 0 ? <span className="tabular-nums">{activeCount}</span> : null}
+                    {activeCount > 0 ? (
+                        <span className="tabular-nums">{activeCount}</span>
+                    ) : null}
                     <ChevronDown
-                        className={cn('size-4 motion-safe:transition-transform motion-safe:duration-200', open && 'rotate-180')}
+                        className={cn(
+                            'size-4 motion-safe:transition-transform motion-safe:duration-200',
+                            open && 'rotate-180',
+                        )}
                         aria-hidden="true"
                     />
                 </span>
             </button>
-            <div className={cn('grid gap-3', !open && 'max-lg:hidden')}>{children}</div>
+            <div className={cn('grid gap-3', !open && 'max-lg:hidden')}>
+                {children}
+            </div>
         </div>
     );
 }

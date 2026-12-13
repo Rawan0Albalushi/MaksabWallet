@@ -36,7 +36,9 @@ export default function Welcome() {
                         alt={t('brand')}
                         className="h-24 w-auto max-w-full dark:rounded-md dark:bg-white dark:px-4 dark:py-3"
                     />
-                    <p className="max-w-md text-sm leading-6 text-muted-foreground">{t('desk.lead')}</p>
+                    <p className="max-w-md text-sm leading-6 text-muted-foreground">
+                        {t('desk.lead')}
+                    </p>
                     <Link
                         href={auth.user ? dashboard() : login()}
                         className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"

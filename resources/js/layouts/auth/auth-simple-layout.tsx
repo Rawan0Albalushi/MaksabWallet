@@ -32,10 +32,7 @@ export default function AuthSimpleLayout({
                     <LanguageSwitch />
                 </div>
                 <div className="flex flex-col gap-8">
-                    <Link
-                        href={home()}
-                        className="flex justify-center"
-                    >
+                    <Link href={home()} className="flex justify-center">
                         <img
                             src="/brand/lockup.png"
                             alt={t('brand')}

@@ -9,7 +9,13 @@ import {
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import type { NavItem } from '@/types';
 
-export function NavMain({ items, label }: { items: NavItem[]; label?: string }) {
+export function NavMain({
+    items,
+    label,
+}: {
+    items: NavItem[];
+    label?: string;
+}) {
     const { isCurrentOrParentUrl, isCurrentUrl } = useCurrentUrl();
 
     return (
@@ -28,7 +34,11 @@ export function NavMain({ items, label }: { items: NavItem[]; label?: string }) 
                                 prefetch="hover"
                                 cacheFor="30s"
                                 cacheTags="nav"
-                                component={isCurrentUrl(item.href) ? undefined : item.component}
+                                component={
+                                    isCurrentUrl(item.href)
+                                        ? undefined
+                                        : item.component
+                                }
                             >
                                 {item.icon && <item.icon />}
                                 <span>{item.title}</span>

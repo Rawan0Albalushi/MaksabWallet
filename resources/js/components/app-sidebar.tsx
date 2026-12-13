@@ -22,7 +22,11 @@ export function AppSidebar() {
     const mainNavItems = useMainNav();
 
     return (
-        <Sidebar collapsible="icon" variant="inset" side={dir === 'rtl' ? 'right' : 'left'}>
+        <Sidebar
+            collapsible="icon"
+            variant="inset"
+            side={dir === 'rtl' ? 'right' : 'left'}
+        >
             <SidebarHeader className="max-md:pe-14">
                 <SidebarMenu>
                     <SidebarMenuItem>
@@ -32,7 +36,11 @@ export function AppSidebar() {
                                 prefetch="hover"
                                 cacheFor="30s"
                                 cacheTags="nav"
-                                component={isCurrentUrl(dashboard()) ? undefined : 'dashboard'}
+                                component={
+                                    isCurrentUrl(dashboard())
+                                        ? undefined
+                                        : 'dashboard'
+                                }
                             >
                                 <AppLogo />
                             </Link>

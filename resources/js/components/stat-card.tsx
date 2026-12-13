@@ -29,7 +29,12 @@ export function StatCard({
     const { t } = useI18n();
 
     return (
-        <article className={cn('flex flex-col rounded-lg border px-5 py-5 shadow-[0_12px_28px_-18px_rgba(28,32,48,0.22)]', tone)}>
+        <article
+            className={cn(
+                'flex flex-col rounded-lg border px-5 py-5 shadow-[0_12px_28px_-18px_rgba(28,32,48,0.22)]',
+                tone,
+            )}
+        >
             <p className="text-sm font-medium text-muted-foreground">{label}</p>
             <p
                 className={cn(
@@ -38,12 +43,21 @@ export function StatCard({
                     negative && 'text-destructive',
                 )}
             >
-                <span className={cn('text-base font-medium', negative ? 'text-destructive' : 'text-muted-foreground')}>
+                <span
+                    className={cn(
+                        'text-base font-medium',
+                        negative ? 'text-destructive' : 'text-muted-foreground',
+                    )}
+                >
                     {t('common.currency')}
                 </span>
                 <span dir="ltr">{value}</span>
             </p>
-            {note ? <p className="mt-3 text-sm leading-6 text-destructive">{note}</p> : null}
+            {note ? (
+                <p className="mt-3 text-sm leading-6 text-destructive">
+                    {note}
+                </p>
+            ) : null}
             {action ? <div className="mt-5">{action}</div> : null}
         </article>
     );

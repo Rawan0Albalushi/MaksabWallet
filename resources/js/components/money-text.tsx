@@ -13,13 +13,17 @@ export function MoneyText({
     const { t } = useI18n();
 
     if (!value) {
-        return <span className="text-muted-foreground">{t('common.dash')}</span>;
+        return (
+            <span className="text-muted-foreground">{t('common.dash')}</span>
+        );
     }
 
     const negative = value.startsWith('-');
 
     return (
-        <span className={cn('money', negative && 'text-destructive', className)}>
+        <span
+            className={cn('money', negative && 'text-destructive', className)}
+        >
             {signed || negative ? value : value}
         </span>
     );

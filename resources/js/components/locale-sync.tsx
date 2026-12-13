@@ -1,6 +1,9 @@
 import { usePage } from '@inertiajs/react';
 import { useEffect } from 'react';
-import { setLocaleOverride, useLocaleOverride } from '@/components/locale-provider';
+import {
+    setLocaleOverride,
+    useLocaleOverride,
+} from '@/components/locale-provider';
 import { useI18n } from '@/hooks/use-i18n';
 
 export function LocaleSync() {

@@ -9,7 +9,8 @@
 
 @theme {
     --font-sans:
-        'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, ui-sans-serif, system-ui, sans-serif;
+        'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma,
+        ui-sans-serif, system-ui, sans-serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);

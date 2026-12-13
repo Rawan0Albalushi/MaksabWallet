@@ -26,7 +26,11 @@ export default function PasswordInput({
                 onClick={() => setShowPassword((prev) => !prev)}
                 data-password-toggle
                 className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-e-md text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
-                aria-label={showPassword ? t('auth.hide_password') : t('auth.show_password')}
+                aria-label={
+                    showPassword
+                        ? t('auth.hide_password')
+                        : t('auth.show_password')
+                }
                 tabIndex={-1}
             >
                 {showPassword ? (

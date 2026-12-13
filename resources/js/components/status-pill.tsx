@@ -7,7 +7,13 @@ const tones: Record<string, string> = {
     on_a_way: 'bg-primary/10 text-primary',
 };
 
-export function StatusPill({ status, className }: { status: string; className?: string }) {
+export function StatusPill({
+    status,
+    className,
+}: {
+    status: string;
+    className?: string;
+}) {
     const { t } = useI18n();
     const key = `status.${status}`;
     const label = t(key);

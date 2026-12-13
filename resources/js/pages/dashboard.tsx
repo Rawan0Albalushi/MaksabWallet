@@ -1,6 +1,12 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
-import { ChevronRight, Minus, Plus, Undo2, type LucideIcon } from 'lucide-react';
+import {
+    ChevronRight,
+    Minus,
+    Plus,
+    Undo2,
+    type LucideIcon,
+} from 'lucide-react';
 import { FlashStatus } from '@/components/flash-status';
 import InputError from '@/components/input-error';
 import { MoneyText } from '@/components/money-text';
@@ -94,11 +100,18 @@ export default function Dashboard({
     return (
         <>
             <Head title={t('desk.title')} />
-            <div className="flex flex-col gap-8 p-4 md:gap-10 md:p-8" aria-busy={openOrders === undefined}>
+            <div
+                className="flex flex-col gap-8 p-4 md:gap-10 md:p-8"
+                aria-busy={openOrders === undefined}
+            >
                 <FlashStatus />
                 <header className="max-w-2xl">
-                    <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">{t('desk.title')}</h1>
-                    <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">{t('desk.lead')}</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+                        {t('desk.title')}
+                    </h1>
+                    <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+                        {t('desk.lead')}
+                    </p>
                 </header>
 
                 <WalletFilters filters={activeFilters} />
@@ -106,7 +119,9 @@ export default function Dashboard({
                 <WalletCards summary={summary} canFund={Boolean(canFund)} />
 
                 {ordersError && (
-                    <p className="rounded-lg bg-muted px-4 py-3 text-sm leading-6 text-foreground">{t(`errors.${ordersError}`)}</p>
+                    <p className="rounded-lg bg-muted px-4 py-3 text-sm leading-6 text-foreground">
+                        {t(`errors.${ordersError}`)}
+                    </p>
                 )}
 
                 {recent ? (
@@ -124,7 +139,13 @@ export default function Dashboard({
     );
 }
 
-function WalletCards({ summary, canFund }: { summary?: Summary; canFund: boolean }) {
+function WalletCards({
+    summary,
+    canFund,
+}: {
+    summary?: Summary;
+    canFund: boolean;
+}) {
     const { t } = useI18n();
     const { wallet } = usePage().props;
 
@@ -142,12 +163,20 @@ function WalletCards({ summary, canFund }: { summary?: Summary; canFund: boolean
             {summary ? (
                 <>
                     <StatCard
-                        label={summary.scoped ? t('desk.period_in') : t('desk.month_in')}
+                        label={
+                            summary.scoped
+                                ? t('desk.period_in')
+                                : t('desk.month_in')
+                        }
                         value={summary.month_in}
                         tone={statTones.in}
                     />
                     <StatCard
-                        label={summary.scoped ? t('desk.period_out') : t('desk.month_out')}
+                        label={
+                            summary.scoped
+                                ? t('desk.period_out')
+                                : t('desk.month_out')
+                        }
                         value={summary.month_out}
                         tone={statTones.out}
                     />
@@ -179,7 +208,9 @@ function DeskLists({
         <div className="grid items-stretch gap-4 lg:grid-cols-2">
             <section className="flex flex-col rounded-lg border border-border bg-card px-5 py-5 shadow-[0_12px_28px_-18px_rgba(28,32,48,0.22)]">
                 <div className="mb-4 flex items-baseline justify-between gap-3">
-                    <h2 className="text-base font-semibold">{t('desk.recent')}</h2>
+                    <h2 className="text-base font-semibold">
+                        {t('desk.recent')}
+                    </h2>
                     <Link
                         href={ledgerHref(filters)}
                         component="ledger/index"
@@ -207,16 +238,22 @@ function DeskLists({
                 <h2 className="text-base font-semibold">
                     {t('desk.open')}
                     {openOrders ? (
-                        <span className="ms-2 text-sm font-medium text-muted-foreground">{openOrders.length}</span>
+                        <span className="ms-2 text-sm font-medium text-muted-foreground">
+                            {openOrders.length}
+                        </span>
                     ) : null}
                 </h2>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{t('desk.open_hint')}</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {t('desk.open_hint')}
+                </p>
                 {openOrders === undefined ? (
                     <div className="mt-4">
                         <PendingList rows={4} />
                     </div>
                 ) : openOrders.length === 0 ? (
-                    <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('orders.empty')}</p>
+                    <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                        {t('orders.empty')}
+                    </p>
                 ) : (
                     <ul className="mt-3 divide-y divide-border">
                         {openOrders.map((order) => (
@@ -251,16 +288,23 @@ function MovementRow({ entry }: { entry: Entry }) {
                 <p className="text-sm font-medium">{t(`type.${entry.type}`)}</p>
                 <p className="text-sm text-muted-foreground">
                     <span dir="ltr">{entry.created_at}</span>
-                    {entry.order_id ? <span className="money ms-2">#{entry.order_id}</span> : null}
+                    {entry.order_id ? (
+                        <span className="money ms-2">#{entry.order_id}</span>
+                    ) : null}
                 </p>
                 {entry.deliveryman_name || entry.shop_name ? (
                     <p className="truncate text-sm text-muted-foreground">
-                        {[entry.deliveryman_name, entry.shop_name].filter(Boolean).join(', ')}
+                        {[entry.deliveryman_name, entry.shop_name]
+                            .filter(Boolean)
+                            .join(', ')}
                     </p>
                 ) : null}
             </div>
             <span dir="ltr" className="inline-block shrink-0">
-                <MoneyText value={entry.amount} className="text-sm font-medium" />
+                <MoneyText
+                    value={entry.amount}
+                    className="text-sm font-medium"
+                />
             </span>
         </li>
     );
@@ -293,7 +337,10 @@ function OpenOrderLink({ order }: { order: OpenOrder }) {
                     </span>
                 </span>
             ) : null}
-            <ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+            <ChevronRight
+                className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"
+                aria-hidden="true"
+            />
         </Link>
     );
 }
@@ -314,7 +361,9 @@ function ledgerHref(filters: Filters): string {
 
 function WalletFilters({ filters }: { filters: Filters }) {
     const { t } = useI18n();
-    const active = Boolean(filters.period || filters.date_from || filters.date_to);
+    const active = Boolean(
+        filters.period || filters.date_from || filters.date_to,
+    );
 
     const applyPeriod = (period: (typeof periods)[number]) => {
         router.get('/dashboard', filters.period === period ? {} : { period }, {
@@ -329,23 +378,38 @@ function WalletFilters({ filters }: { filters: Filters }) {
         const query: Record<string, string> = {};
 
         data.forEach((value, key) => {
-            const text = String(value).trim();
+            if (typeof value !== 'string') {
+                return;
+            }
+
+            const text = value.trim();
 
             if (text !== '') {
                 query[key] = text;
             }
         });
 
-        if (filters.period && query.date_from === filters.date_from && query.date_to === filters.date_to) {
+        if (
+            filters.period &&
+            query.date_from === filters.date_from &&
+            query.date_to === filters.date_to
+        ) {
             query.period = filters.period;
         }
 
-        router.get('/dashboard', query, { preserveScroll: true, preserveState: true });
+        router.get('/dashboard', query, {
+            preserveScroll: true,
+            preserveState: true,
+        });
     };
 
     return (
         <section className="flex flex-col gap-3">
-            <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('desk.period')}>
+            <div
+                className="grid grid-cols-3 gap-2"
+                role="group"
+                aria-label={t('desk.period')}
+            >
                 {periods.map((period) => {
                     const selected = filters.period === period;
 
@@ -385,7 +449,14 @@ function WalletFilters({ filters }: { filters: Filters }) {
                 </div>
                 <div className="grid gap-1">
                     <Label htmlFor="desk_to">{t('orders.to')}</Label>
-                    <Input id="desk_to" name="date_to" type="date" dir="ltr" className="h-11" defaultValue={filters.date_to} />
+                    <Input
+                        id="desk_to"
+                        name="date_to"
+                        type="date"
+                        dir="ltr"
+                        className="h-11"
+                        defaultValue={filters.date_to}
+                    />
                 </div>
                 <div className="flex items-end gap-2">
                     <Button type="submit" className="h-11">
@@ -396,14 +467,25 @@ function WalletFilters({ filters }: { filters: Filters }) {
                             type="button"
                             variant="ghost"
                             className="h-11"
-                            onClick={() => router.get('/dashboard', {}, { preserveScroll: true, preserveState: true })}
+                            onClick={() =>
+                                router.get(
+                                    '/dashboard',
+                                    {},
+                                    {
+                                        preserveScroll: true,
+                                        preserveState: true,
+                                    },
+                                )
+                            }
                         >
                             {t('desk.clear')}
                         </Button>
                     ) : null}
                 </div>
             </form>
-            <p className="text-xs leading-5 text-muted-foreground">{t('desk.filter_hint')}</p>
+            <p className="text-xs leading-5 text-muted-foreground">
+                {t('desk.filter_hint')}
+            </p>
         </section>
     );
 }
@@ -423,7 +505,9 @@ function FundDialog() {
             <DialogContent>
                 <DialogHeader>
                     <DialogTitle>{t('desk.float_title')}</DialogTitle>
-                    <DialogDescription>{t('desk.float_help')}</DialogDescription>
+                    <DialogDescription>
+                        {t('desk.float_help')}
+                    </DialogDescription>
                 </DialogHeader>
                 <form
                     className="grid gap-4"
@@ -444,7 +528,9 @@ function FundDialog() {
                             id="float-amount"
                             inputMode="decimal"
                             value={form.data.amount}
-                            onChange={(event) => form.setData('amount', event.target.value)}
+                            onChange={(event) =>
+                                form.setData('amount', event.target.value)
+                            }
                             placeholder="0.000"
                             required
                         />
@@ -452,15 +538,24 @@ function FundDialog() {
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="float-note">
-                            {t('desk.note')} <span className="text-muted-foreground">({t('common.optional')})</span>
+                            {t('desk.note')}{' '}
+                            <span className="text-muted-foreground">
+                                ({t('common.optional')})
+                            </span>
                         </Label>
                         <Input
                             id="float-note"
                             value={form.data.note}
-                            onChange={(event) => form.setData('note', event.target.value)}
+                            onChange={(event) =>
+                                form.setData('note', event.target.value)
+                            }
                         />
                     </div>
-                    <Button type="submit" disabled={form.processing} className="h-11">
+                    <Button
+                        type="submit"
+                        disabled={form.processing}
+                        className="h-11"
+                    >
                         {t('desk.save_float')}
                     </Button>
                 </form>

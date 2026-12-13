@@ -24,15 +24,24 @@ export function AppSidebarHeader({
             }}
         >
             <div className="flex min-w-0 items-center gap-2">
-                <SidebarTrigger className="-ms-1 rtl:[&_svg]:-scale-x-100" aria-label={t('nav.menu')} />
+                <SidebarTrigger
+                    className="-ms-1 rtl:[&_svg]:-scale-x-100"
+                    aria-label={t('nav.menu')}
+                />
                 <div className="hidden min-w-0 md:block">
                     <Breadcrumbs breadcrumbs={breadcrumbs} />
                 </div>
             </div>
             <div className="ms-auto flex min-w-0 items-center gap-2">
                 {wallet && (
-                    <span className={cn('money min-w-0 text-sm font-medium', wallet.negative && 'text-destructive')}>
-                        {t('common.currency')} <bdi dir="ltr">{wallet.balance}</bdi>
+                    <span
+                        className={cn(
+                            'money min-w-0 text-sm font-medium',
+                            wallet.negative && 'text-destructive',
+                        )}
+                    >
+                        {t('common.currency')}{' '}
+                        <bdi dir="ltr">{wallet.balance}</bdi>
                     </span>
                 )}
                 <LanguageSwitch compact className="md:hidden" />
